@@ -1,44 +1,44 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- Home Page -->
+  <!-- Home Page - முக்கியம் -->
   <url>
     <loc>https://inaippupalam.in/</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
 
-  <!-- Jobs Page -->
+  <!-- Jobs Page - வேலைகளை பார்க்க -->
   <url>
     <loc>https://inaippupalam.in/public/jobs/jobs.html</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
 
-  <!-- Job Seekers Public Page -->
+  <!-- Job Seekers Public Page - வேலை தேடுபவர்களை பார்க்க -->
   <url>
     <loc>https://inaippupalam.in/public/seekers/seekers.html</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
 
-  <!-- Job Seeker Registration Page -->
+  <!-- Job Seeker Registration Page - வேலைக்கு பதிவு பண்ண -->
   <url>
     <loc>https://inaippupalam.in/job-seekers/job-seekers.html</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
 
-  <!-- Job Provider Registration Page -->
+  <!-- Job Provider Registration Page - ஆள் தேவை-னு பதிவு பண்ண -->
   <url>
     <loc>https://inaippupalam.in/job-providers/job-providers.html</loc>
-    <lastmod>2026-10-01</lastmod>
+    <lastmod>2026-11-22</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
 
 </urlset>

@@ -96,6 +96,10 @@ async function loadPublicSeekers() {
 
 // ================= PATCH-4 FINAL : CARD DESIGN - FULL FIX =================
 // Your File Same - No Delete - Only Photo Already Fixed via getPublicPhoto Thumbnail - No Change Needed - V8 Speed Fix via Thumbnail
+// வேலை: ஒரு Seeker-க்கு Card Create பண்ணும் - Public-ல் காட்டும் Card - Your File Same
+// PUBLIC-ல் காட்டும் 6 மட்டும்: 1.கல்வி 2.விரும்பும் வேலை 3.அனுபவம் 4.வேலை நேரம் 5.சம்பளம் 6.மாவட்டம் - Your File Same
+// HIDE - Public-ல் காட்டாது: வரும் நாள், வாகனம் - Admin-ல் மட்டும் தெரியும் - Data Delete இல்லை
+// உதாரணம்: வாகனம் Car/Bike இருந்தாலும் Public-ல் இல்லை-னு தப்பா வந்தது - அதனால Public-ல் இருந்து எடுத்துட்டோம் - Admin-ல் Full-ஆ தெரியும்
 function renderPaginatedSeekers() {
   const grid = document.getElementById("seekersGrid");
   const countEl = document.getElementById("resultCount");
@@ -114,42 +118,22 @@ function renderPaginatedSeekers() {
 
   pageList.forEach(s => {
     let photo = getPublicPhoto(s);
-    
     let name = safe(s["Full Name"] || s.name, "");
     let age = safe(s["Age"] || s.age);
     let gender = safe(s["Gender"] || s.gender, "");
     let education = safe(s["Education"] || s.education);
     let course = safe(s["Course"] || s.course, "");
-
     let preferredJob = safe(s["Preferred Job"] || s.preferredJob, "-");
-    let jobVariety = safe(s["Job Type"] || s.jobVariety, ""); // cashiyar, office - இது தான் Missing
-
+    let jobVariety = safe(s["Job Type"] || s.jobVariety, "");
     let experience = safe(s["Experience"] || s.experience, "Fresher");
     let workTime = safe(s["Work Type"] || s.workTime, "-");
     let salary = safe(s["Expected Salary"] || s.salary, "-");
-    let availability = safe(s["Joining Availability"] || s.availability, "-");
-    
     let district = safe(s["District"] || s.district, "");
     let city = safe(s["City"] || s.city, "");
     let locationDisplay = district;
     if(city && city !== "-" && city.trim() !== "") {
         locationDisplay = district + ", " + city;
     }
-
-    // வாகனம் Fix - Phone Number வராது
-    let hasVehicle = String(s["Has Vehicle"] || s.hasVehicle || "").toLowerCase();
-    let vehicleTypeRaw = safe(s["Vehicle Type"] || s.vehicleType, "");
-    let vehicleType = String(vehicleTypeRaw);
-    let vehicleDisplay = "இல்லை";
-    if(hasVehicle === "yes" || hasVehicle === "true" || (vehicleType && vehicleType !== "-")) {
-        let vtLower = vehicleType.toLowerCase();
-        if(vtLower.includes("two") || vtLower.includes("bike") || vtLower.includes("2")) vehicleDisplay = "இரு சக்கரம்";
-        else if(vtLower.includes("four") || vtLower.includes("car") || vtLower.includes("4")) vehicleDisplay = "நான்கு சக்கரம்";
-        else if(vtLower.includes("auto") || vtLower.includes("three")) vehicleDisplay = "ஆட்டோ";
-        else if(vehicleType.trim() !== "") vehicleDisplay = vehicleType;
-        else vehicleDisplay = "உள்ளது";
-    }
-
     let card = document.createElement("div");
     card.style.cssText = "border:1px solid #e0e0e0; border-radius:14px; padding:15px; text-align:center; background:#fff; position:relative; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.05);";
     card.innerHTML = 
@@ -164,17 +148,14 @@ function renderPaginatedSeekers() {
         '<div>⭐ <b>அனுபவம்:</b> ' + experience + '</div>' +
         '<div>⏰ <b>வேலை நேரம்:</b> ' + workTime + '</div>' +
         '<div>💰 <b>சம்பளம்:</b> ' + salary + '</div>' +
-        '<div>📅 <b>வரும் நாள்:</b> ' + availability + '</div>' +
         '<div style="margin-top:6px; padding-top:6px; border-top:1px dashed #c8e6c9;">' +
           '<div>📍 <b>மாவட்டம்:</b> ' + locationDisplay + '</div>' +
-          '<div>🏍 <b>வாகனம்:</b> ' + vehicleDisplay + '</div>' +
         '</div>' +
       '</div>';
     grid.appendChild(card);
   });
   renderSeekersPagination();
 }
-
 
 // ================= PATCH-5 START : PAGINATION =================
 // எங்க இருக்கு: CARD DESIGN-க்கு கீழே - கடைசி பகுதி

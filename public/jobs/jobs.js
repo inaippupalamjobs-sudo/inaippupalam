@@ -214,83 +214,38 @@ function getSalaryText(job) {
     return "₹" + escapeHTML(salaryMax) + " வரை";
 }
 
-// =====================================================
-// BATCH 08 : createJobCard - ஒரு Job-க்கு Card Create பண்ணும் - MAIN CARD - V8 FIX - LOCATION FULL FIX + SINGLE SALARY + WORKLOCATION - MAIN FIX
-// OLD (Your V4): district + area (Taluk) - 2 Fields - Location Display - Your File Same
-// V8 (New): district + taluk + addressLine + workLocation + pincode - 5 Fields - Location Full Detail - FIX 1 + FIX 3 - "வேலை செய்யும் இடம்" Full Detail
-// வேலை: ஒரு Employer Job-க்கு HTML Card Create பண்ணும் - Public-ல் காட்டும் Card - Your File Same + V8 Fix
-// Card-ல்: Logo/Avatar + Job ID + Job Category + Job Title + Location Full + Vacancy + Salary Single + WorkLocation + Experience + Gender + Age + Education + Work Time + Vehicle + JoiningDate
-// LOCATION FIX - MAIN FIX V8: இதுல தான் "இடம்: தகவல் இல்லை" பிரச்சனை Fix பண்ணியிருக்கேன் - Your File Same + V8 Full Fix
-// V8 Fix: district[6] + taluk[7] + addressLine[8] + pincode[9] + workLocation[21] - 5 Fields - Full Detail - Theni, Bodinayakkanur - தேனி பஸ் ஸ்டாண்ட் அருகில் - Public-ல் Full Detail-ஆ வரும்
-// =====================================================
 
+
+ // =====================================================
+// BATCH 08 : createJobCard - ஒரு Job-க்கு Card Create பண்ணும் - MAIN CARD - PUBLIC VIEW ONLY - FINAL 7 FIELDS
+// வேலை: ஒரு Employer Job-க்கு HTML Card Create பண்ணும் - Public-ல் காட்டும் Card - Your File Same
+// PUBLIC-ல் காட்டும் 7 மட்டும்: 1.வேலை செய்யும் இடம் 2.தேவை 3.சம்பளம் 4.கல்வித்தகுதி 5.வேலை நேரம் 6.வேலை பேர் 7.கடை பேர் - Your File Same
+// HIDE - Public-ல் காட்டாது: அனுபவம், பாலினம், வயது, வாகனம், வேலைக்கு எப்போது ஆள் தேவை, திறமை, Exact Address - Admin-ல் மட்டும் தெரியும் - Data Delete இல்லை
+// உதாரணம்: Pollachi, Anaimalai -னு District+Taluk மட்டும் காட்டும், Pollachi bus stand near by -னு Exact Location காட்டாது - Your File Same
+// =====================================================
 function createJobCard(job) {
     const logo = getPublicLogo(job);
     const jobId = getJobValue(job, ["id", "ID", "jobId", "JobID"], "");
     const jobTitle = getJobValue(job, ["jobTitle", "JobTitle", "wantedJob", "WantedJob"], "வேலை");
     const jobCategory = getJobValue(job, ["jobCategory", "JobCategory", "jobType", "JobType"], "வேலை வகை");
-    
-    // =====================================================
-    // LOCATION FIX - BATCH 08-A : District + Taluk + AddressLine + WorkLocation Fix - MAIN FIX V8 - Full Detail
-    // OLD (Your V4): district + area (Taluk) - 2 Fields - District + Taluk - Example: Theni, Bodinayakkanur
-    // V8 (New): district[6] + taluk[7] + addressLine[8] + pincode[9] + workLocation[21] - 5 Fields - Full Detail - FIX 1 + FIX 3
-    // வேலை: "இடம்" -ல் District + Taluk + AddressLine + WorkLocation Full Detail காட்டும் - இதுதான் நீங்க கேட்ட Fix V8 - Full Detail
-    // district: V8 - Employers Sheet-ல் Column 6 - G - District Name - Ex: Theni - Required
-    // taluk: V8 - Column 7 - H - Taluk Name - Ex: Bodinayakkanur - Required - Your File-ல் area[20] இருந்தது, V8-ல் taluk[7]
-    // addressLine: V8 - Column 8 - I - ஊர் / தெரு - Ex: ஆனமலை, மேன் தெரு - Optional - V8 New - Detailed Location
-    // pincode: V8 - Column 9 - J - 6 Digits - Ex: 625531 - Optional - V8 New
-    // workLocation: V8 - Column 21 - V - "வேலை செய்யும் இடம்" Detail - Ex: தேனி பஸ் ஸ்டாண்ட் அருகில் - FIX 3 - V8 New - Salary Card-ல் 2 Fields
-    // Logic V8: District + Taluk + WorkLocation Full Detail - "Theni, Bodinayakkanur - தேனி பஸ் ஸ்டாண்ட் அருகில்" -னு Full Detail-ஆ காட்டும்
-    // =====================================================
-
-    const district = getJobValue(job, ["district", "District", "location", "Location", "districtName"], ""); // G - district - V8 - 6
-    const taluk = getJobValue(job, ["taluk", "Taluk", "area", "Area", "place", "Place"], ""); // H - taluk - V8 - 7 - Your File-ல் area[20] இருந்தது, V8-ல் taluk[7] - FIX 1
-    const addressLine = getJobValue(job, ["addressLine", "AddressLine", "address", "Address"], ""); // I - addressLine - V8 - 8 - Detailed Location
-    const pincode = getJobValue(job, ["pincode", "Pincode"], ""); // J - pincode - V8 - 9
-    const workLocation = getJobValue(job, ["workLocation", "WorkLocation"], ""); // V - workLocation - V8 - 21 - FIX 3 - "வேலை செய்யும் இடம்" Detail
-    
+    const district = getJobValue(job, ["district", "District", "location", "Location", "districtName"], "");
+    const taluk = getJobValue(job, ["taluk", "Taluk", "area", "Area", "place", "Place"], "");
     let locationDisplay = "";
-    let locationFullDetail = ""; // Full Detail for Tooltip or Extra Line
-    
-    // V8 Full Detail Logic - District + Taluk + WorkLocation - Full Detail
-    if (district && taluk) {
-        locationDisplay = district + ", " + taluk; // District + Taluk - Example: Theni, Bodinayakkanur - V8
-    } else if (district) {
-        locationDisplay = district; // District Only - V8
-    } else if (taluk) {
-        locationDisplay = taluk; // Taluk Only - V8
-    } else {
-        locationDisplay = "தகவல் இல்லை"; // Both Empty - Your File Same
-    }
-    
-    // V8 - WorkLocation Detail - Extra Line - "வேலை செய்யும் இடம்" Detail - FIX 3 - V8 New
-    if (workLocation) {
-        locationFullDetail = workLocation; // V - "தேனி பஸ் ஸ்டாண்ட் அருகில்" - FIX 3
-    } else if (addressLine) {
-        locationFullDetail = addressLine; // I - "ஆனமலை, மேன் தெரு" - V8
-    }
-    
-    // V8 - Business Name - Clean - businessName[3] - D
+    if (district && taluk) { locationDisplay = district + ", " + taluk; }
+    else if (district) { locationDisplay = district; }
+    else if (taluk) { locationDisplay = taluk; }
+    else { locationDisplay = "தகவல் இல்லை"; }
     const businessName = getJobValue(job, ["businessName", "BusinessName", "providerName", "ProviderName", "name", "Name"], "");
     const vacancies = getJobValue(job, ["vacancies", "Vacancies", "requiredPeople", "RequiredPeople"], "1");
-    const experience = getJobValue(job, ["experience", "Experience"], "தகவல் இல்லை");
-    const gender = getJobValue(job, ["gender", "Gender"], "தகவல் இல்லை");
-    const ageRange = getJobValue(job, ["ageRange", "AgeRange", "age", "Age"], "தகவல் இல்லை");
     const education = getJobValue(job, ["education", "Education", "qualification", "Qualification"], "தகவல் இல்லை");
-    const workingHours = getJobValue(job, ["workingHours","WorkingHours","workTime","WorkTime","customWorkingHours"], "தகவல் இல்லை");
-    const vehicleRequired = getJobValue(job, ["vehicle","Vehicle","vehicleRequired","VehicleRequired"], "தகவல் இல்லை"); // S - vehicle - Clean - V8
-    const joiningDate = getJobValue(job, ["joiningDate","JoiningDate","specificDate"], "தகவல் இல்லை"); // T - joiningDate - FIX 2 - "வேலைக்கு எப்போது ஆள் தேவை" - V8
-    const salaryText = getSalaryText(job); // U - salary Single - FIX 3 - V8 - Single Salary
-    const requiredSkills = getJobValue(job, ["requiredSkills","RequiredSkills","adminNotes"], "");
-
+    const workingHours = getJobValue(job, ["workingHours", "WorkingHours", "workTime", "WorkTime", "customWorkingHours"], "தகவல் இல்லை");
+    const salaryText = getSalaryText(job);
     const isSample = String(jobId).toUpperCase().startsWith("DEMO");
     const sampleBadge = isSample ? '<div style="position:absolute;top:35px;left:0;background:#f59e0b;color:white;padding:4px 10px;font-size:10px;font-weight:bold;border-bottom-right-radius:8px;">🔶 மாதிரி</div>' : '';
-
     const card = document.createElement("div");
     card.className = "job-card";
     card.style.textAlign = "center";
     card.style.position = "relative";
-    // V8 Card - Location Full + Salary Single + WorkLocation + Business Name - Full Detail - No Miss - Your File Same + V8 Fix
     card.innerHTML =
         '<div style="position:absolute;top:0;left:0;background:#7c3aed;color:white;padding:5px 12px;font-size:11px;font-weight:bold;border-bottom-right-radius:10px;">' + escapeHTML(jobId) + '</div>' +
         sampleBadge +
@@ -299,23 +254,18 @@ function createJobCard(job) {
         '</div>' +
         '<div style="margin-bottom:8px;"><span style="padding:4px 10px;border-radius:50px;background:#f3f0ff;color:#7040d6;font-size:11px;font-weight:800;">' + escapeHTML(jobCategory) + '</span></div>' +
         '<h3 style="margin:0 0 6px 0;font-size:16px;font-weight:800;color:#25283a;line-height:1.3;">' + escapeHTML(jobTitle) + '</h3>' +
-        (businessName ? '<div style="font-size:13px;color:#666;margin-bottom:8px;">🏢 ' + escapeHTML(businessName) + '</div>' : '') + // V8 - Business Name - Clean - D
+        (businessName ? '<div style="font-size:13px;color:#666;margin-bottom:8px;">🏢 ' + escapeHTML(businessName) + '</div>' : '') +
         '<div style="display:grid;gap:6px;padding:8px 0;border-top:1px solid #f0f0f5;border-bottom:1px solid #f0f0f5;font-size:13px;color:#444;text-align:center;line-height:1.6;">' +
-            '<div>📍 வேலை செய்யும் இடம்: <b>' + escapeHTML(locationDisplay) + '</b>' + (locationFullDetail ? '<br><small style="color:#0d6efd;font-size:12px;">' + escapeHTML(locationFullDetail) + '</small>' : '') + '</div>' + // V8 - FIX 1 + FIX 3 - District+Taluk+WorkLocation Full Detail - "Theni, Bodinayakkanur - தேனி பஸ் ஸ்டாண்ட் அருகில்"
+            '<div>📍 வேலை செய்யும் இடம்: <b>' + escapeHTML(locationDisplay) + '</b></div>' +
             '<div>👥 தேவை: <b>' + escapeHTML(vacancies) + ' பேர்</b></div>' +
-            '<div>💰 சம்பளம்: <b style="color:#15803d;font-size:14px;">' + salaryText + '</b></div>' + // V8 - FIX 3 - Single Salary - "₹15000" - Single
-            (workLocation && workLocation !== locationFullDetail ? '<div>🏢 வேலை இடம்: <b style="color:#0d6efd;">' + escapeHTML(workLocation) + '</b></div>' : '') + // V8 - FIX 3 - Extra WorkLocation Detail if different - "வேலை செய்யும் இடம்" Detail
-            '<div>⭐ அனுபவம்: <b>' + escapeHTML(experience) + '</b></div>' +
-            '<div>⚧ பாலினம்: <b>' + escapeHTML(gender) + '</b></div>' +
-            '<div>🎂 வயது: <b>' + escapeHTML(ageRange) + '</b></div>' +
+            '<div>💰 சம்பளம்: <b style="color:#15803d;font-size:14px;">' + salaryText + '</b></div>' +
             '<div>🎓 கல்வித்தகுதி: <b>' + escapeHTML(education) + '</b></div>' +
             '<div>🕒 வேலை நேரம்: <b>' + escapeHTML(workingHours) + '</b></div>' +
-            '<div>🛵 வாகனம்: <b>' + escapeHTML(vehicleRequired) + '</b></div>' + // S - vehicle - Clean - FIX 2
-            '<div>📅 வேலைக்கு எப்போது ஆள் தேவை? <b>' + escapeHTML(joiningDate) + '</b></div>' + // T - joiningDate - FIX 2 - "வேலைக்கு எப்போது ஆள் தேவை" - Label Fixed
-            (requiredSkills ? '<div>🔧 திறமை: <b>' + escapeHTML(requiredSkills) + '</b></div>' : '') +
         '</div>';
     return card;
 }
+
+
 
 // =====================================================
 // BATCH 09 : renderJobsGrid - Filtered Jobs-ஐ Grid-ல் காட்ட தயார் பண்ணும் - Your File Same - No Delete
