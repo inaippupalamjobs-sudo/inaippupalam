@@ -152,6 +152,24 @@ function renderPaginatedSeekers() {
           '<div>📍 <b>மாவட்டம்:</b> ' + locationDisplay + '</div>' +
         '</div>' +
       '</div>';
+      // ================= PATCH-7 START : AUTO CONTACT BUTTONS - CALL + WHATSAPP =================
+// வேலை: எல்லா Seeker Card-க்கும் தானா Call + WhatsApp Button போடும் - Manual வேலை இல்லை
+// Number: 7373537070 - Admin (உங்களுக்கு) மட்டும் போகும் - Seeker Number வெளிய தெரியாது
+// எப்படி வேலை செய்யும்: புது Seeker வந்தாலும், இந்த Code தானா பேர் + வேலை + ஊரை எடுத்து WhatsApp Message-ஆ மாத்திடும்
+// எங்க போடணும்: grid.appendChild(card); - இதற்கு முன்னாடி - வேற எதையும் Delete பண்ண வேண்டாம்
+
+    let waMsg = "வணக்கம் அண்ணா, நான் " + name + " - " + preferredJob + " - " + locationDisplay + " பற்றி பேசணும்";
+    let waLink = "https://wa.me/917373537070?text=" + encodeURIComponent(waMsg);
+
+    let contactDiv = document.createElement("div");
+    contactDiv.style.cssText = "display:flex; gap:8px; margin-top:12px;";
+    contactDiv.innerHTML =
+      '<a href="tel:+917373537070" style="flex:1; text-align:center; background:#fff; color:#111; border:1.5px solid #111; padding:10px 0; border-radius:10px; font-size:14px; font-weight:700; text-decoration:none;">📞 Call</a>' +
+      '<a href="' + waLink + '" target="_blank" style="flex:1; text-align:center; background:#25D366; color:#fff; padding:10px 0; border-radius:10px; font-size:14px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>';
+
+    card.appendChild(contactDiv);
+
+// ================= PATCH-7 END : AUTO CONTACT BUTTONS =================
     grid.appendChild(card);
   });
   renderSeekersPagination();
@@ -211,3 +229,4 @@ document.addEventListener("DOMContentLoaded", function() {
   });
 });
 // ================= PATCH-6 END =================
+

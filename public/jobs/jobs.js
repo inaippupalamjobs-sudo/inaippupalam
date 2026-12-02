@@ -262,6 +262,28 @@ function createJobCard(job) {
             '<div>🎓 கல்வித்தகுதி: <b>' + escapeHTML(education) + '</b></div>' +
             '<div>🕒 வேலை நேரம்: <b>' + escapeHTML(workingHours) + '</b></div>' +
         '</div>';
+        // =====================================================
+// BATCH 17 START : AUTO CONTACT BUTTONS - CALL + WHATSAPP - JOBS
+// வேலை: எல்லா Job Card-க்கும் தானா Call + WhatsApp Button போடும் - Manual வேலை இல்லை
+// Number: 7373537070 - Admin (உங்களுக்கு) மட்டும் போகும் - Employer Number வெளிய தெரியாது
+// எப்படி வேலை செய்யும்: புது Job வந்தாலும், இந்த Code தானா கடை பேர் + வேலை + ஊரை எடுத்து WhatsApp Message-ஆ மாத்திடும்
+// எங்க போடணும்: return card; - இதற்கு முன்னாடி - வேற எதையும் Delete பண்ண வேண்டாம்
+// =====================================================
+
+    let waMsgJob = "வணக்கம் அண்ணா, நான் " + (businessName ? businessName + " - " : "") + jobTitle + " - " + locationDisplay + " வேலை பற்றி பேசணும்";
+    let waLinkJob = "https://wa.me/917373537070?text=" + encodeURIComponent(waMsgJob);
+
+    let contactDivJob = document.createElement("div");
+    contactDivJob.style.cssText = "display:flex; gap:8px; margin-top:12px; padding:0 2px 4px 2px;";
+    contactDivJob.innerHTML =
+      '<a href="tel:+917373537070" style="flex:1; text-align:center; background:#fff; color:#111; border:1.5px solid #111; padding:10px 0; border-radius:10px; font-size:14px; font-weight:700; text-decoration:none;">📞 Call</a>' +
+      '<a href="' + waLinkJob + '" target="_blank" style="flex:1; text-align:center; background:#25D366; color:#fff; padding:10px 0; border-radius:10px; font-size:14px; font-weight:700; text-decoration:none;">💬 WhatsApp</a>';
+
+    card.appendChild(contactDivJob);
+
+// =====================================================
+// BATCH 17 END : AUTO CONTACT BUTTONS - JOBS
+// =====================================================
     return card;
 }
 
